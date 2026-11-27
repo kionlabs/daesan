@@ -2,30 +2,46 @@
   "name": "daesan",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24.22.0 <25"
+  },
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "admin:create-users": "node scripts/create-daesan-admins.mjs"
+    "admin:create-users": "node scripts/create-daesan-admins.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
     "@notionhq/client": "^5.26.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "^2.112.3",
-    "next": "16.4.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "read-excel-file": "^9.3.12"
+    "@vinext/cloudflare": "^1.5.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1",
+    "read-excel-file": "^9.3.12",
+    "vinext": "^1.4.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.5",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-rsc": "^0.5.39",
+    "cf": "^1.0.0-rc.6",
     "eslint": "^9",
-    "eslint-config-next": "16.4.4",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "vite": "8.4.0"
+  },
+  "type": "module"
 }

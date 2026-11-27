@@ -1,0 +1,5 @@
+# Optional alternative to .env.local for Cloudflare/Vite local development.
+# Copy to .dev.vars and fill in values. Never commit .dev.vars.
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+TEAM_COMPARE_SECRET=
