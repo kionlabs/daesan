@@ -27,6 +27,9 @@ Build variables and secrets**에도 같은 이름으로 등록합니다. `TEAM_C
 빌드 변수에 등록하지 않고 Worker 런타임 Secret으로만 유지합니다.
 
 Vercel의 `VERCEL_OIDC_TOKEN`과 `.vercel` 설정은 Cloudflare로 복사하지 않습니다.
+`public/files`의 Excel 원본과 통화녹음은 `public/.assetsignore`로 정적 자산
+업로드에서도 제외합니다. Git ignore만으로는 Cloudflare 자산 업로드를 막을 수
+없으므로 이 파일을 삭제하지 않습니다.
 
 ## 최초 배포
 
