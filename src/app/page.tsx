@@ -63,7 +63,7 @@ export default function DashboardPage() {
       </div>
       <div className="space-y-6">
         <div className="border border-gray-200 bg-white"><div className="border-b border-gray-200 px-5 py-4"><h2 className="font-bold">운영 현황</h2></div><div className="grid grid-cols-2 divide-x divide-y divide-gray-100">
-          <div className="p-5"><p className="text-xs text-gray-500">등록 직원</p><p className="mt-1 text-xl font-bold">{staffCount}명</p></div><div className="p-5"><p className="text-xs text-gray-500">등록 마트</p><p className="mt-1 text-xl font-bold">{marketCount}곳</p></div>
+          <div className="p-5"><p className="text-xs text-gray-500">등록 행사 인력</p><p className="mt-1 text-xl font-bold">{staffCount}명</p></div><div className="p-5"><p className="text-xs text-gray-500">등록 마트</p><p className="mt-1 text-xl font-bold">{marketCount}곳</p></div>
           <div className="p-5"><p className="text-xs text-gray-500">로그인/권한</p><p className="mt-1 text-sm font-bold text-amber-700">설계 필요</p></div><div className="p-5"><p className="text-xs text-gray-500">최근 동기화</p><p className="mt-1 text-sm font-bold">방금 전</p></div>
         </div></div>
         <div className="border border-gray-200 bg-white"><div className="border-b border-gray-200 px-5 py-4"><h2 className="font-bold">최근 알림</h2></div><div className="divide-y divide-gray-100 text-sm"><p className="px-5 py-4"><strong>매출 업로드</strong><span className="mt-1 block text-xs text-gray-500">Excel 자동 매칭은 MVP 검토 단계입니다.</span></p><p className="px-5 py-4"><strong>권한 안내</strong><span className="mt-1 block text-xs text-gray-500">현재 화면은 관리자 데모 모드입니다.</span></p></div></div>

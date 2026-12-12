@@ -463,7 +463,7 @@ export default function SchedulesPage() {
         (s) => s.staff_id === staffId && s.market_id === marketId && s.schedule_date === dateStr
       );
       if (isAlreadyScheduled) {
-        alert('해당 직원은 이미 이 마트의 같은 날짜에 배정되어 있습니다.');
+        alert('해당 행사 인력은 이미 이 마트의 같은 날짜에 배정되어 있습니다.');
         return;
       }
 
@@ -501,7 +501,7 @@ export default function SchedulesPage() {
         (s) => s.id !== scheduleId && s.staff_id === targetSchedule.staff_id && s.market_id === marketId && s.schedule_date === dateStr
       );
       if (isAlreadyScheduled) {
-        alert('이 직원은 이미 목적지 마트의 같은 날짜에 배정되어 있습니다.');
+        alert('이 행사 인력은 이미 목적지 마트의 같은 날짜에 배정되어 있습니다.');
         return;
       }
 
@@ -535,7 +535,7 @@ export default function SchedulesPage() {
       (s) => s.staff_id === staffId && s.market_id === marketId && s.schedule_date === dateStr
     );
     if (isAlreadyScheduled) {
-      alert('해당 직원은 이미 이 마트의 같은 날짜에 배정되어 있습니다.');
+      alert('해당 행사 인력은 이미 이 마트의 같은 날짜에 배정되어 있습니다.');
       setSelectedStaffForAssign(null);
       return;
     }
@@ -595,7 +595,7 @@ export default function SchedulesPage() {
         (s) => s.staff_id === staffId && s.market_id === marketId && s.schedule_date === dateStr
       );
       if (isAlreadyScheduled) {
-        alert('해당 직원은 이미 이 마트의 같은 날짜에 배정되어 있습니다.');
+        alert('해당 행사 인력은 이미 이 마트의 같은 날짜에 배정되어 있습니다.');
         return;
       }
 
@@ -633,7 +633,7 @@ export default function SchedulesPage() {
         (s) => s.id !== scheduleId && s.staff_id === targetSchedule.staff_id && s.market_id === marketId && s.schedule_date === dateStr
       );
       if (isAlreadyScheduled) {
-        alert('이 직원은 이미 목적지 마트의 같은 날짜에 배정되어 있습니다.');
+        alert('이 행사 인력은 이미 목적지 마트의 같은 날짜에 배정되어 있습니다.');
         return;
       }
 
@@ -769,7 +769,7 @@ export default function SchedulesPage() {
     );
 
     if (isConflict) {
-      alert('선택한 직원은 이미 해당 목적지의 다른 일정으로 배정되어 있습니다.');
+      alert('선택한 행사 인력은 이미 해당 목적지의 다른 일정으로 배정되어 있습니다.');
       return;
     }
 
@@ -814,8 +814,8 @@ export default function SchedulesPage() {
         <div>
           <h1 className="text-2xl font-bold text-emerald-800">통합 일정</h1>
           <div className="text-sm text-gray-500 mt-1 space-y-1">
-            <p>💻 **PC:** 대기방 인력을 드래그하여 배정하거나, 캘린더 카드를 드래그해 이동합니다. (동일 직원 다중 날짜 배정 가능)</p>
-            <p>📱 **모바일:** 대기방 직원을 **선택(터치)** 후 원하는 칸을 **터치**하면 즉시 배정됩니다. 미배정 빈 셀의 <span className="text-red-600 font-bold">🚨 결원</span> 버튼을 누르면 긴급 인력을 빠른 투입할 수 있습니다.</p>
+            <p>💻 **PC:** 대기 행사 인력을 드래그하여 배정하거나, 캘린더 카드를 드래그해 이동합니다. (동일 인력 다중 날짜 배정 가능)</p>
+            <p>📱 **모바일:** 대기 행사 인력을 **선택(터치)** 후 원하는 칸을 **터치**하면 즉시 배정됩니다. 미배정 빈 셀의 <span className="text-red-600 font-bold">🚨 결원</span> 버튼을 누르면 긴급 인력을 빠르게 투입할 수 있습니다.</p>
           </div>
         </div>
         <div className="flex items-center space-x-2">
@@ -1012,7 +1012,7 @@ export default function SchedulesPage() {
                 )
                 {selectedStaffForAssign && (
                   <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 animate-pulse">
-                    📍 원하는 달력 칸을 클릭하여 직원을 배정하세요
+                    📍 원하는 달력 칸을 클릭하여 행사 인력을 배정하세요
                   </span>
                 )}
               </h2>
@@ -1252,7 +1252,7 @@ export default function SchedulesPage() {
 
             <form onSubmit={handleUpdateDetails} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">담당 직원 변경</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">행사 인력 변경</label>
                 <select
                   value={selectedStaffId}
                   onChange={(e) => setSelectedStaffId(e.target.value)}

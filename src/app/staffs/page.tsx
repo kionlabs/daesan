@@ -65,7 +65,7 @@ export default function StaffsPage() {
       setStaffs(data || []);
     } catch (err: any) {
       console.error('Error fetching staffs:', err);
-      setError(err.message || '직원 목록을 불러오는 중 오류가 발생했습니다.');
+      setError(err.message || '행사 인력 목록을 불러오는 중 오류가 발생했습니다.');
     } finally {
       setLoading(false);
     }
@@ -94,7 +94,7 @@ export default function StaffsPage() {
 
       if (insertError) throw insertError;
 
-      alert('직원이 등록되었습니다.');
+      alert('행사 인력이 등록되었습니다.');
       setIsModalOpen(false);
       setName('');
       setContact('');
@@ -112,15 +112,21 @@ export default function StaffsPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-blue-600">직원 관리</h1>
-          <p className="text-sm text-gray-500">스케줄 배정을 위한 전체 직원 프로필을 관리합니다.</p>
+          <h1 className="text-2xl font-bold text-blue-600">행사 인력 관리</h1>
+          <p className="text-sm text-gray-500">Excel `팀별행사내역`의 팀장명처럼 실제 행사 일정에 배정되는 인력을 관리합니다.</p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
           className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none cursor-pointer"
         >
-          직원 등록
+          행사 인력 등록
         </button>
+      </div>
+
+      <div className="grid gap-3 border border-emerald-100 bg-emerald-50/60 p-4 text-sm md:grid-cols-3">
+        <div><p className="font-bold text-emerald-950">팀 관리</p><p className="mt-1 text-emerald-900/70">팀리스트의 최신 팀·연락처 원장</p></div>
+        <div><p className="font-bold text-emerald-950">행사 인력 관리</p><p className="mt-1 text-emerald-900/70">팀별행사내역의 팀장명과 일정 배정 대상</p></div>
+        <div><p className="font-bold text-emerald-950">내부 담당자</p><p className="mt-1 text-emerald-900/70"><Link href="/coordinators" className="underline underline-offset-2">기초 시트 담당자 명단 보기</Link></p></div>
       </div>
 
       {error && (
@@ -149,12 +155,12 @@ export default function StaffsPage() {
         </div>
       ) : staffs.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
-          <p className="text-gray-500 mb-2">등록된 직원이 없습니다.</p>
+          <p className="text-gray-500 mb-2">등록된 행사 인력이 없습니다.</p>
           <button
             onClick={() => setIsModalOpen(true)}
             className="text-sm text-blue-600 font-semibold hover:underline cursor-pointer"
           >
-            첫 직원 등록하기
+            첫 행사 인력 등록하기
           </button>
         </div>
       ) : (
@@ -198,12 +204,12 @@ export default function StaffsPage() {
         </div>
       )}
 
-      {/* 직원 등록 모달 */}
+      {/* 행사 인력 등록 모달 */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl space-y-4">
             <div className="flex justify-between items-center border-b pb-3">
-              <h2 className="text-lg font-bold text-gray-900">새 직원 등록</h2>
+              <h2 className="text-lg font-bold text-gray-900">새 행사 인력 등록</h2>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="text-gray-400 hover:text-gray-600 text-2xl font-bold cursor-pointer"
@@ -220,7 +226,7 @@ export default function StaffsPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="직원 이름 입력"
+                  placeholder="팀장명 또는 행사 인력 이름 입력"
                   className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>

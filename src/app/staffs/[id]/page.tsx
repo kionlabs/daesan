@@ -297,7 +297,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
 
     } catch (err: any) {
       console.error('Error fetching staff detail:', err);
-      setError('직원 정보를 불러오는 중 오류가 발생했습니다.');
+      setError('행사 인력 정보를 불러오는 중 오류가 발생했습니다.');
     } finally {
       setLoading(false);
     }
@@ -342,7 +342,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
       const { error: updateError } = await fetchWithTimeout(updatePromise, 5000);
       if (updateError) throw updateError;
 
-      alert('직원 프로필 및 장기 일정이 정상적으로 수정 저장되었습니다.');
+      alert('행사 인력 프로필 및 장기 일정이 정상적으로 수정 저장되었습니다.');
       fetchStaffData();
     } catch (err: any) {
       console.error('Error updating staff:', err);
@@ -354,7 +354,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
 
   // 직원 삭제
   const handleDelete = async () => {
-    if (!window.confirm('정말로 이 직원을 삭제하시겠습니까? 관련 스케줄 정보도 함께 삭제됩니다.')) {
+    if (!window.confirm('정말로 이 행사 인력을 삭제하시겠습니까? 관련 스케줄 정보도 함께 삭제됩니다.')) {
       return;
     }
 
@@ -668,7 +668,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
     return (
       <div className="text-center py-12">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-        <p className="text-gray-500 text-sm">직원 상세 정보 및 매출/달력 데이터를 불러오는 중입니다...</p>
+        <p className="text-gray-500 text-sm">행사 인력 상세 정보 및 매출/달력 데이터를 불러오는 중입니다...</p>
       </div>
     );
   }
@@ -676,9 +676,9 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
   if (error || !staff) {
     return (
       <div className="bg-red-50 border-l-4 border-red-400 p-4 rounded-md">
-        <p className="text-sm text-red-700 font-semibold">{error || '직원 정보를 찾을 수 없습니다.'}</p>
+        <p className="text-sm text-red-700 font-semibold">{error || '행사 인력 정보를 찾을 수 없습니다.'}</p>
         <Link href="/staffs" className="text-sm text-blue-600 hover:underline mt-2 inline-block font-semibold">
-          &larr; 직원 목록으로 돌아가기
+          &larr; 행사 인력 목록으로 돌아가기
         </Link>
       </div>
     );
@@ -697,10 +697,10 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b pb-4 gap-4">
         <div>
           <Link href="/staffs" className="text-xs font-semibold text-blue-600 hover:underline mb-1 inline-block">
-            &larr; 직원 목록으로
+            &larr; 행사 인력 목록으로
           </Link>
           <div className="flex items-center space-x-3">
-            <h1 className="text-2xl font-extrabold text-blue-600">{staff.name} 직원 상세 관리</h1>
+            <h1 className="text-2xl font-extrabold text-blue-600">{staff.name} 행사 인력 상세 관리</h1>
             <span className="text-xs bg-red-100 text-red-800 font-bold px-2.5 py-1 rounded-full">
               총 {staffSchedules.length}건 배정 완료
             </span>
@@ -712,7 +712,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
             onClick={handleDelete}
             className="px-3.5 py-2 border border-red-300 rounded-md text-xs font-semibold text-red-700 bg-white hover:bg-red-50 cursor-pointer shadow-sm"
           >
-            직원 삭제
+            행사 인력 삭제
           </button>
         </div>
       </div>
@@ -917,7 +917,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
                   <span>📝</span> 향후 6개월 장기 일정 및 근무 희망계획
                 </h2>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  직원의 장기 근무 가능 지역, 희망 휴무일 또는 특이 스케줄을 월별로 입력해 관리합니다.
+                  행사 인력의 장기 근무 가능 지역, 희망 휴무일 또는 특이 스케줄을 월별로 입력해 관리합니다.
                 </p>
               </div>
 
@@ -947,7 +947,7 @@ export default function StaffDetailPage({ params }: { params: Promise<{ id: stri
           <div className="md:col-span-1 space-y-6">
             <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-5">
               <h2 className="text-lg font-bold text-gray-900 border-b pb-3 flex items-center gap-2">
-                <span>👤</span> 직원 프로필 기본 정보
+                <span>👤</span> 행사 인력 기본 정보
               </h2>
 
               <div>

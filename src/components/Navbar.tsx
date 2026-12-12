@@ -8,8 +8,9 @@ import { createClient } from '@/lib/supabase/client';
 
 const navGroups = [
   { label: '운영', items: [
-    { name: '대시보드', href: '/', icon: '▦' }, { name: '직원 관리', href: '/staffs', icon: '人' },
-    { name: '팀 관리', href: '/teams', icon: '組' },
+    { name: '대시보드', href: '/', icon: '▦' },
+    { name: '팀 관리', href: '/teams', icon: '組' }, { name: '행사 인력 관리', href: '/staffs', icon: '人' },
+    { name: '내부 담당자', href: '/coordinators', icon: '担' },
     { name: '마트 관리', href: '/markets', icon: '店' }, { name: '행사 관리', href: '/events', icon: '旗' },
     { name: '통합 일정', href: '/schedules', icon: '日' },
   ] },

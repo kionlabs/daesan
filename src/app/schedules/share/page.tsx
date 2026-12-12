@@ -208,7 +208,7 @@ export default function ShareSchedulerPage() {
             </span>
           </div>
           <p className="text-sm text-gray-500">
-            직원용 읽기 전용 스케줄 캘린더입니다. 관리자의 변경 사항이 실시간으로 새로고침 없이 동기화됩니다.
+            행사 인력용 읽기 전용 스케줄 캘린더입니다. 관리자의 변경 사항이 실시간으로 새로고침 없이 동기화됩니다.
           </p>
         </div>
         <div className="flex items-center space-x-2">
