@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase/client';
+import { PageHeader, StatusBadge } from '@/components/erp-ui';
 
 interface InternalCoordinator {
   id: string;
@@ -40,30 +41,20 @@ export default function CoordinatorsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 border-b border-gray-200 pb-5 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">Operations</p>
-          <h1 className="mt-1 text-3xl font-bold text-gray-950">내부 담당자</h1>
-          <p className="mt-2 text-sm text-gray-600">Excel `기초` 시트의 담당자 명단을 기준으로 내부 일정 담당자를 구분합니다.</p>
-        </div>
-        <div className="flex gap-2 text-sm">
-          <Link href="/teams" className="border border-gray-300 bg-white px-3 py-2 font-semibold text-gray-700 hover:bg-gray-50">팀 관리</Link>
-          <Link href="/staffs" className="border border-gray-300 bg-white px-3 py-2 font-semibold text-gray-700 hover:bg-gray-50">행사 인력 관리</Link>
-        </div>
-      </div>
+      <PageHeader eyebrow="OPERATIONS" title="내부 담당자" description="Excel `기초` 시트의 담당자 명단을 기준으로 내부 일정 담당자를 구분합니다." action={<div className="flex gap-2"><Link href="/teams" className="secondary-button">팀 관리</Link><Link href="/staffs" className="secondary-button">행사 인력 관리</Link></div>} />
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="border border-gray-200 bg-white p-5">
+        <div className="surface-card p-5">
           <p className="text-xs font-semibold text-gray-500">등록 담당자</p>
           <p className="mt-2 text-2xl font-bold text-gray-950">{loading ? '-' : `${rows.length}명`}</p>
         </div>
-        <div className="border border-gray-200 bg-white p-5">
+        <div className="surface-card p-5">
           <p className="text-xs font-semibold text-gray-500">기준 원본</p>
           <p className="mt-2 text-base font-bold text-gray-950">기초!P9:P13</p>
         </div>
       </div>
 
-      <section className="border border-gray-200 bg-white">
+      <section className="surface-card overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-bold text-gray-950">담당자 목록</h2>
@@ -74,7 +65,7 @@ export default function CoordinatorsPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="이름 검색"
-            className="h-10 w-full border border-gray-300 px-3 text-sm outline-none focus:border-emerald-700 sm:w-64"
+            className="form-control h-10 w-full sm:w-64"
           />
         </div>
 
@@ -84,7 +75,7 @@ export default function CoordinatorsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-sm">
+            <table className="data-table w-full min-w-[560px] text-sm">
               <thead className="bg-gray-50 text-left text-xs text-gray-500">
                 <tr><th className="px-5 py-3">Excel 행</th><th className="px-5 py-3">성명</th><th className="px-5 py-3">구분</th><th className="px-5 py-3">상태</th></tr>
               </thead>
@@ -94,7 +85,7 @@ export default function CoordinatorsPage() {
                     <td className="px-5 py-4 text-gray-500">{row.source_sheet}!P{row.source_row_number ?? '-'}</td>
                     <td className="px-5 py-4 font-semibold text-gray-950">{row.name}</td>
                     <td className="px-5 py-4">내부 일정 담당자</td>
-                    <td className="px-5 py-4"><span className="bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">{row.is_active ? '사용' : '중지'}</span></td>
+                    <td className="px-5 py-4"><StatusBadge tone={row.is_active ? 'green' : 'gray'}>{row.is_active ? '사용' : '중지'}</StatusBadge></td>
                   </tr>
                 ))}
                 {!loading && filtered.length === 0 && <tr><td colSpan={4} className="p-10 text-center text-gray-500">표시할 담당자가 없습니다.</td></tr>}

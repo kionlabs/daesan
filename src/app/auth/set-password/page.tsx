@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function SetPasswordPage() {
   const router = useRouter();
@@ -66,15 +67,16 @@ export default function SetPasswordPage() {
     router.replace('/teams'); router.refresh();
   };
 
-  if (checkingSession) return <div className="flex min-h-screen items-center justify-center text-sm text-gray-500">로그인 상태를 확인하고 있습니다...</div>;
+  if (checkingSession) return <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] text-sm text-[#777b91]">로그인 상태를 확인하고 있습니다...</div>;
 
-  return <div className="flex min-h-screen items-center justify-center px-4 py-12"><div className="w-full max-w-md border border-gray-200 bg-white p-7 shadow-sm">
-    <h1 className="text-xl font-bold text-gray-950">최초 비밀번호 변경</h1><p className="mt-2 text-sm text-gray-500">관리자가 전달한 임시 비밀번호 대신 본인만 아는 새 비밀번호를 설정해 주세요. 변경 전에는 ERP 기능을 사용할 수 없습니다.</p>
+  return <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f5f6fa] px-4 py-12"><div className="absolute -left-28 -top-28 h-72 w-72 rounded-full bg-[#33337c]/[0.06]" /><div className="absolute -bottom-32 -right-20 h-80 w-80 rounded-full bg-[#c58b24]/[0.08]" /><div className="relative w-full max-w-md rounded-[24px] border border-[#e0e0ed] bg-white p-7 shadow-[0_24px_60px_rgba(43,43,96,0.12)] sm:p-9">
+    <BrandLogo /><div className="my-7 h-px bg-[#ececf4]" />
+    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#c18b2b]">Secure access</p><h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#24263a]">최초 비밀번호 변경</h1><p className="mt-2 text-sm leading-6 text-[#73778c]">관리자가 전달한 임시 비밀번호 대신 본인만 아는 새 비밀번호를 설정해 주세요. 변경 전에는 ERP 기능을 사용할 수 없습니다.</p>
     <form onSubmit={save} className="mt-6 space-y-4">
-      <label className="block"><span className="mb-1.5 block text-sm font-bold">새 비밀번호</span><input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} className="h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-700" /><span className="mt-1 block text-xs text-gray-500">영문, 숫자, 특수문자를 포함해 8자 이상</span></label>
-      <label className="block"><span className="mb-1.5 block text-sm font-bold">비밀번호 확인</span><input type="password" autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} className="h-11 w-full border border-gray-300 px-3 outline-none focus:border-emerald-700" /></label>
-      {error && <p className="border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      <button disabled={loading} className="h-11 w-full bg-emerald-800 font-bold text-white disabled:opacity-60">{loading ? '변경 중...' : '비밀번호 변경'}</button>
+      <label className="block"><span className="mb-1.5 block text-sm font-bold text-[#505469]">새 비밀번호</span><input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} className="form-control h-11 w-full" /><span className="mt-1 block text-xs text-[#85899b]">영문, 숫자, 특수문자를 포함해 8자 이상</span></label>
+      <label className="block"><span className="mb-1.5 block text-sm font-bold text-[#505469]">비밀번호 확인</span><input type="password" autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} className="form-control h-11 w-full" /></label>
+      {error && <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+      <button disabled={loading} className="primary-button h-11 w-full disabled:opacity-60">{loading ? '변경 중...' : '비밀번호 변경'}</button>
     </form>
   </div></div>;
 }

@@ -112,21 +112,21 @@ export default function StaffsPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-blue-600">행사 인력 관리</h1>
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#c18b2b]">OPERATIONS</p><h1 className="mt-1 text-3xl font-extrabold tracking-[-0.035em] text-[#292966]">행사 인력 관리</h1>
           <p className="text-sm text-gray-500">Excel `팀별행사내역`의 팀장명처럼 실제 행사 일정에 배정되는 인력을 관리합니다.</p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none cursor-pointer"
+          className="primary-button"
         >
           행사 인력 등록
         </button>
       </div>
 
-      <div className="grid gap-3 border border-emerald-100 bg-emerald-50/60 p-4 text-sm md:grid-cols-3">
-        <div><p className="font-bold text-emerald-950">팀 관리</p><p className="mt-1 text-emerald-900/70">팀리스트의 최신 팀·연락처 원장</p></div>
-        <div><p className="font-bold text-emerald-950">행사 인력 관리</p><p className="mt-1 text-emerald-900/70">팀별행사내역의 팀장명과 일정 배정 대상</p></div>
-        <div><p className="font-bold text-emerald-950">내부 담당자</p><p className="mt-1 text-emerald-900/70"><Link href="/coordinators" className="underline underline-offset-2">기초 시트 담당자 명단 보기</Link></p></div>
+      <div className="surface-card grid gap-3 bg-[#eeeef8]/60 p-4 text-sm md:grid-cols-3">
+        <div><p className="font-bold text-[#292966]">팀 관리</p><p className="mt-1 text-[#5f6280]">팀리스트의 최신 팀·연락처 원장</p></div>
+        <div><p className="font-bold text-[#292966]">행사 인력 관리</p><p className="mt-1 text-[#5f6280]">팀별행사내역의 팀장명과 일정 배정 대상</p></div>
+        <div><p className="font-bold text-[#292966]">내부 담당자</p><p className="mt-1 text-[#5f6280]"><Link href="/coordinators" className="underline underline-offset-2">기초 시트 담당자 명단 보기</Link></p></div>
       </div>
 
       {error && (

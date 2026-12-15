@@ -123,9 +123,9 @@ export default function TeamsPage() {
   };
 
   return <div>
-    <PageHeader eyebrow="OPERATIONS" title="팀 관리" description="현재 팀리스트를 확인하고 최신 행사관리 Excel의 변경사항을 비교합니다." action={<label className={`inline-flex cursor-pointer items-center self-start bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 sm:self-auto ${processing ? 'pointer-events-none opacity-60' : ''}`}>{processing ? '파싱 및 비교 중...' : 'Excel 파일 선택'}<input ref={inputRef} type="file" accept=".xlsx,.xlsm" className="hidden" onChange={(event) => handleFile(event.target.files?.[0])} /></label>} />
+    <PageHeader eyebrow="OPERATIONS" title="팀 관리" description="현재 팀리스트를 확인하고 최신 행사관리 Excel의 변경사항을 비교합니다." action={<label className={`primary-button self-start sm:self-auto ${processing ? 'pointer-events-none opacity-60' : ''}`}>{processing ? '파싱 및 비교 중...' : 'Excel 파일 선택'}<input ref={inputRef} type="file" accept=".xlsx,.xlsm" className="hidden" onChange={(event) => handleFile(event.target.files?.[0])} /></label>} />
     {error && <div className="mb-4 border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</div>}
-    {notice && <div className="mb-4 border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{notice}</div>}
+    {notice && <div className="mb-4 rounded-xl border border-[#d9d9ec] bg-[#f1f1fa] px-4 py-3 text-sm text-[#33337c]">{notice}</div>}
 
     <section className="mb-6 grid gap-3 sm:grid-cols-3">
       <Metric label="팀리스트 전체 행" value={dbLoading ? '조회 중' : `${dbSummary.totalRows}건`} />
@@ -133,13 +133,13 @@ export default function TeamsPage() {
       <Metric label="중복 팀·분류" value={dbLoading ? '조회 중' : `${dbSummary.duplicateTeamCategories}개`} />
     </section>
 
-    <section className="mb-6 border border-gray-200 bg-white">
+    <section className="surface-card mb-6 overflow-hidden">
       <div className="border-b border-gray-200 p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div><h2 className="font-bold text-gray-950">현재 DB 팀리스트</h2></div>
           <div className="grid gap-2 sm:grid-cols-[minmax(220px,1fr)_180px]">
-            <input aria-label="팀 검색" value={teamSearch} onChange={(event) => { setTeamSearch(event.target.value); setDbPage(1); }} placeholder="팀명, 성명, 연락처 검색" className="h-10 border border-gray-300 px-3 text-sm outline-none focus:border-emerald-700" />
-            <select aria-label="분류 필터" value={categoryFilter} onChange={(event) => { setCategoryFilter(event.target.value); setDbPage(1); }} className="h-10 border border-gray-300 bg-white px-3 text-sm outline-none focus:border-emerald-700"><option value="all">전체 분류</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}</select>
+            <input aria-label="팀 검색" value={teamSearch} onChange={(event) => { setTeamSearch(event.target.value); setDbPage(1); }} placeholder="팀명, 성명, 연락처 검색" className="form-control h-10" />
+            <select aria-label="분류 필터" value={categoryFilter} onChange={(event) => { setCategoryFilter(event.target.value); setDbPage(1); }} className="form-control h-10 bg-white"><option value="all">전체 분류</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}</select>
           </div>
         </div>
       </div>
@@ -182,5 +182,5 @@ export default function TeamsPage() {
   </div>;
 }
 
-function Metric({ label, value, warning = false }: { label: string; value: string; warning?: boolean }) { return <div className="border border-gray-200 bg-white p-4"><p className="text-xs font-bold text-gray-500">{label}</p><p className={`mt-2 text-2xl font-bold ${warning ? 'text-amber-700' : 'text-gray-950'}`}>{value}</p></div>; }
-function SummaryCard({ label, value, active, onClick }: { label: string; value: number; active: boolean; onClick: () => void }) { return <button type="button" onClick={onClick} className={`border p-4 text-left ${active ? 'border-emerald-700 bg-emerald-50' : 'border-gray-200 bg-white'}`}><p className="text-xs font-bold text-gray-500">{label}</p><p className="mt-1 text-xl font-bold">{value}건</p></button>; }
+function Metric({ label, value, warning = false }: { label: string; value: string; warning?: boolean }) { return <div className="surface-card p-4"><p className="text-xs font-bold text-gray-500">{label}</p><p className={`mt-2 text-2xl font-extrabold ${warning ? 'text-amber-700' : 'text-[#292966]'}`}>{value}</p></div>; }
+function SummaryCard({ label, value, active, onClick }: { label: string; value: number; active: boolean; onClick: () => void }) { return <button type="button" onClick={onClick} className={`rounded-xl border p-4 text-left transition ${active ? 'border-[#33337c] bg-[#eeeef8] text-[#292966]' : 'border-[#e1e1ec] bg-white hover:border-[#b9b9d3]'}`}><p className="text-xs font-bold text-gray-500">{label}</p><p className="mt-1 text-xl font-extrabold">{value}건</p></button>; }

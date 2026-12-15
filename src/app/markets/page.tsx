@@ -187,12 +187,12 @@ export default function MarketsPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-green-600">마트 관리</h1>
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#c18b2b]">OPERATIONS</p><h1 className="mt-1 text-3xl font-extrabold tracking-[-0.035em] text-[#292966]">마트 관리</h1>
           <p className="text-sm text-gray-500">지점 정보, 입점 이력, 비공개 점주 성향 메모를 구성합니다.</p>
         </div>
         <button
           onClick={handleOpenAddModal}
-          className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none cursor-pointer"
+          className="primary-button"
         >
           마트 등록
         </button>
