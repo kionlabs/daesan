@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+.menu-scroll { scrollbar-width: thin; scrollbar-color: #7474a4 transparent; }
+.menu-scroll:hover { scrollbar-color: #aaaad0 transparent; }
+.menu-scroll::-webkit-scrollbar { width: 5px; }
+.menu-scroll::-webkit-scrollbar-thumb { background: #8383af; border-radius: 10px; }
+.menu-scroll::-webkit-scrollbar-track { background: transparent; }
+
 :root {
   --background: #f5f6fa;
   --foreground: #202235;

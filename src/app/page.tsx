@@ -1,4 +1,5 @@
 'use client';
+import WorkIcon from '@/components/WorkIcon';
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -57,10 +58,10 @@ export default function DashboardPage() {
     />
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <MetricCard label="오늘 진행 행사" value={`${metrics.active.length}건`} note={`이번 주 ${metrics.week.length}건`} href="/schedules" icon="日" />
-      <MetricCard label="확정 행사" value={`${metrics.confirmed}건`} note="예정·진행 상태" href="/events" icon="旗" />
-      <MetricCard label="등록 행사 인력" value={`${staffCount}명`} note={`${marketCount}개 마트 운영`} href="/staffs" icon="人" />
-      <MetricCard label="이번 달 매출" value={formatMoney(metrics.monthRevenue)} note="등록된 일정 매출 기준" href="/revenues" icon="₩" />
+      <MetricCard label="오늘 진행 행사" value={`${metrics.active.length}건`} note={`이번 주 ${metrics.week.length}건`} href="/schedules" />
+      <MetricCard label="확정 행사" value={`${metrics.confirmed}건`} note="예정·진행 상태" href="/events" />
+      <MetricCard label="등록 행사 인력" value={`${staffCount}명`} note={`${marketCount}개 마트 운영`} href="/staffs" />
+      <MetricCard label="이번 달 매출" value={formatMoney(metrics.monthRevenue)} note="등록된 일정 매출 기준" href="/revenues" />
     </section>
 
     <section className="mt-6 grid min-w-0 gap-5 2xl:grid-cols-[1.55fr_0.75fr]">
@@ -98,7 +99,7 @@ export default function DashboardPage() {
         <div className="surface-card overflow-hidden">
           <div className="flex items-center justify-between border-b border-[#ececf3] px-5 py-4"><h2 className="font-extrabold text-[#25273b]">빠른 업무</h2><span className="text-[10px] font-bold tracking-wide text-[#a0a2b1]">SHORTCUTS</span></div>
           <div className="grid grid-cols-2 gap-3 p-4">
-            {[['팀 원장 확인','/teams','組'],['행사 배정','/schedules','日'],['매출 업로드','/revenues','₩'],['정산 검토','/settlements','計']].map(([label, href, icon]) => <Link key={href} href={href} className="rounded-xl border border-[#e6e6f0] bg-[#fafafd] p-4 hover:border-[#bdbddd] hover:bg-[#f2f2f9]"><span className="brand-gold-gradient flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold text-[#292653]">{icon}</span><p className="mt-3 text-sm font-bold text-[#34364c]">{label}</p></Link>)}
+            {[['팀 원장 확인','/teams'],['행사 배정','/schedules'],['매출 업로드','/revenues'],['정산 검토','/settlements']].map(([label, href]) => <Link key={href} href={href} className="rounded-xl border border-[#e6e6f0] bg-[#fafafd] p-4 hover:border-[#bdbddd] hover:bg-[#f2f2f9]"><span className="brand-gold-gradient flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold text-[#292653]"><WorkIcon href={href} /></span><p className="mt-3 text-sm font-bold text-[#34364c]">{label}</p></Link>)}
           </div>
         </div>
       </div>
@@ -106,10 +107,10 @@ export default function DashboardPage() {
   </div>;
 }
 
-function MetricCard({ label, value, note, href, icon }: { label: string; value: string; note: string; href: string; icon: string }) {
+function MetricCard({ label, value, note, href }: { label: string; value: string; note: string; href: string }) {
   return <Link href={href} className="surface-card group flex items-start justify-between gap-4 p-5 transition-transform hover:-translate-y-0.5 hover:border-[#c7c7e0]">
     <div><p className="text-xs font-bold text-[#7d8195]">{label}</p><p className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#24263a]">{value}</p><p className="mt-1 text-xs text-[#999cad]">{note}</p></div>
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eeeef8] text-sm font-extrabold text-[#33337c] transition group-hover:bg-[#f2c94c] group-hover:text-[#292966]">{icon}</span>
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eeeef8] text-sm font-extrabold text-[#33337c] transition group-hover:bg-[#f2c94c] group-hover:text-[#292966]"><WorkIcon href={href} /></span>
   </Link>;
 }
 
