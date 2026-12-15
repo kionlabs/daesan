@@ -16,6 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "대산유통 통합 ERP MVP",
   description: "행사 일정, 매출, 정산을 연결하는 대산유통 업무 시스템",
+  icons: {
+    icon: [{ url: "/favicon-daesan-v2.png", type: "image/png" }],
+    shortcut: "/favicon-daesan-v2.png",
+    apple: "/favicon-daesan-v2.png",
+  },
 };
 
 export default function RootLayout({
