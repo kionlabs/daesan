@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <defs>
+    <linearGradient id="navy" x2="1" y2="1"><stop stop-color="#404094"/><stop offset="1" stop-color="#191943"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#bf8632"/><stop offset=".48" stop-color="#ffe18a"/><stop offset="1" stop-color="#c18728"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#navy)"/>
+  <path d="M-220 315 92 3 404 315 92 627Z M796 315 1108 3 1420 315 1108 627Z" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="55"/>
+  <path transform="translate(457 142) scale(1.5)" d="M8 37 36 9l28 28-28 28L8 37Zm56 0L92 9l28 28-28 28-28-28Zm56 0 28-28 34 34" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <text x="600" y="374" text-anchor="middle" fill="white" font-family="Malgun Gothic" font-weight="bold" font-size="82">대산유통 통합 ERP</text>
+  <text x="600" y="453" text-anchor="middle" fill="#f6d686" font-family="Arial" font-size="24" letter-spacing="6">DAESAN DISTRIBUTION SYSTEM</text>
+</svg>

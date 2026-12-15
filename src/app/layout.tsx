@@ -13,9 +13,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "대산유통 통합 ERP";
+const description = "행사 일정과 인력 배정부터 매출·정산까지 한곳에서 관리하는 대산유통 업무 시스템입니다.";
+const site = "https://daesan.kionlabs.workers.dev/";
+const image = new URL("daesan-share.png", site).href;
+
 export const metadata: Metadata = {
-  title: "대산유통 통합 ERP MVP",
-  description: "행사 일정, 매출, 정산을 연결하는 대산유통 업무 시스템",
+  title,
+  description,
+  openGraph: {
+    title, description, url: site, siteName: "대산유통", locale: "ko_KR", type: "website",
+    images: [{ url: image, width: 1200, height: 630, type: "image/png", alt: title }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
   icons: {
     icon: [{ url: "/favicon-daesan-brand.svg", type: "image/svg+xml" }],
     shortcut: "/favicon-daesan-brand.svg",
