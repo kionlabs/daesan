@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 const title = "대산유통 통합 ERP";
 const description = "행사 일정과 인력 배정부터 매출·정산까지 한곳에서 관리하는 대산유통 업무 시스템입니다.";
 const site = "https://daesan.kionlabs.workers.dev/";
-const image = new URL("daesan-share.png", site).href;
+const image = new URL("daesan-share-v2.png", site).href;
 
 export const metadata: Metadata = {
   title,
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: [image] },
   icons: {
-    icon: [{ url: "/favicon-daesan-brand.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon-daesan-brand.svg",
+    icon: [{ url: "/favicon-daesan-brand.svg?v=2", type: "image/svg+xml" }],
+    shortcut: "/favicon-daesan-brand.svg?v=2",
     apple: "/favicon-daesan-v2.png",
   },
 };

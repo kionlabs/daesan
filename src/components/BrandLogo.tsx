@@ -18,7 +18,7 @@ export default function BrandLogo({ compact = false, inverse = false, className 
           </linearGradient>
         </defs>
         <path
-          d="M8 37 36 9l28 28-28 28L8 37Zm56 0L92 9l28 28-28 28-28-28Zm56 0 28-28 34 34"
+          d="M7 65 51 9 95 65 139 9 183 65M29 37 51 65 95 9 139 65 161 37"
           fill="none"
           stroke="url(#daesan-gold)"
           strokeLinecap="round"
